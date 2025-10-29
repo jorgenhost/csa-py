@@ -71,12 +71,12 @@ def test_rel_probs(gp, g_col: str = "g"):
 
 @dataclass(repr=False)
 class Periods:
-    gs: np.ndarray
-    ts: np.ndarray
+    gs: np.ndarray | pl.Series
+    ts: np.ndarray | pl.Series
     t_min: int
     t_max: int
-    gr: np.ndarray
-    tr: np.ndarray
+    gr: np.ndarray | pl.Series
+    tr: np.ndarray | pl.Series
     gts: list[tuple[int, list[int]]]
     g_max: int
     gts_map: dict[int, list[int]]
@@ -386,7 +386,7 @@ AggMethod = Literal["simple", "group", "calendar", "dynamic"]
 
 @dataclass(repr=False)
 class DidParams:
-    data: pl.DataFrame
+    data: pl.DataFrame | pl.LazyFrame
     g_col: str
     t_col: str
     y_col: str
@@ -907,6 +907,8 @@ def get_pt_period(g: int, t: int) -> int:
         return g - 1
     return t - 1
 
+
+# maybe parallelize over g,t here?
 
 def compute_all(dp: DidParams, periods: Periods):
     res: ATTs = OrderedDict()

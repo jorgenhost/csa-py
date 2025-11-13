@@ -1,4 +1,4 @@
-# csa-py: python implementation of the Callaway and Sant’Anna estimator
+# csa-py: python implementation of the Callaway and Sant’Anna estimator 
 
 
 - [Installation](#installation)
